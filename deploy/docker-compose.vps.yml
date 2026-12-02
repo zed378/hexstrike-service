@@ -23,6 +23,11 @@
 
 services:
   hexstrike-codescan:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     image: ${REGISTRY_IMAGE:-zed378/hexstrike-ai}:predeploy
     container_name: hexstrike-codescan
     ports:
@@ -47,6 +52,11 @@ services:
       retries: 3
 
   hexstrike-pentest:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     image: ${REGISTRY_IMAGE:-zed378/hexstrike-ai}:postdeploy
     container_name: hexstrike-pentest
     ports:

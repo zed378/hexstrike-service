@@ -13,6 +13,11 @@
 
 services:
   hexstrike-server:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     image: ${REGISTRY_IMAGE:-zed378/hexstrike-ai}:${IMAGE_TAG:-latest}
     container_name: hexstrike-server
     ports:
@@ -37,6 +42,11 @@ services:
   # Agent yang menyetir tools HexStrike memakai LLM lokal OpenAI-compatible.
   # Tidak ikut `up` biasa (pakai profile); dijalankan on-demand via `compose run`.
   agent:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     image: ${REGISTRY_IMAGE:-zed378/hexstrike-ai}:${IMAGE_TAG:-latest}
     profiles: ["agent"]
     depends_on:
@@ -58,6 +68,11 @@ services:
   #   curl -F file=@repo.tgz -F fail_on=high -H "X-Webhook-Token: $WEBHOOK_TOKEN" \
   #        http://localhost:9001/scan/code
   code-scan-webhook:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     image: ${REGISTRY_IMAGE:-zed378/hexstrike-ai}:predeploy
     profiles: ["webhook"]
     ports:
@@ -86,6 +101,11 @@ services:
   #        -H 'Content-Type: application/json' \
   #        -d '{"target":"https://staging.example","action":"pentest","profile":"quick"}'
   pentest-webhook:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     image: ${REGISTRY_IMAGE:-zed378/hexstrike-ai}:postdeploy
     profiles: ["webhook"]
     ports:
