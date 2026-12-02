@@ -12,24 +12,30 @@ Seluruh logika ada di paket hexstrike_lib/server/:
 
 import argparse
 import logging
+from logging.handlers import RotatingFileHandler
 import os
 import sys
 
 from flask import Flask
 
 # --- logging ---
-try:
+def configure_logging(log_path: str = "hexstrike.log") -> None:
+    """Configure bounded file logging and stdout, allowing read-only installs."""
+    handlers = [logging.StreamHandler(sys.stdout)]
+    try:
+        handlers.append(RotatingFileHandler(
+            log_path, maxBytes=10 * 1024 * 1024, backupCount=5, encoding="utf-8",
+        ))
+    except PermissionError:
+        pass
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-        handlers=[logging.StreamHandler(sys.stdout), logging.FileHandler("hexstrike.log")],
+        handlers=handlers,
     )
-except PermissionError:
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-        handlers=[logging.StreamHandler(sys.stdout)],
-    )
+
+
+configure_logging()
 logger = logging.getLogger(__name__)
 
 # --- Flask app ---

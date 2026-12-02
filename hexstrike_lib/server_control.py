@@ -22,7 +22,7 @@ def maybe_autostart_server() -> None:
     log("AUTOSTART: menyalakan hexstrike_server.py di background…")
     subprocess.Popen(
         [sys.executable, SERVER_SCRIPT, "--port", "8888"],
-        stdout=open(os.path.join(ROOT, "hexstrike-autostart.log"), "w"),
+        stdout=None,
         stderr=subprocess.STDOUT,
         cwd=ROOT,
     )

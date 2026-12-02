@@ -1,6 +1,7 @@
 """HexStrike routes — core (blueprint)."""
 
 from hexstrike_lib.server.deps import *  # noqa: F401,F403
+from hexstrike_lib.server.tool_detection import detect_tools
 
 bp = Blueprint("core", __name__)
 
@@ -78,14 +79,7 @@ def health_check():
         password_tools + binary_tools + forensics_tools + cloud_tools +
         osint_tools + exploitation_tools + api_tools + wireless_tools + additional_tools
     )
-    tools_status = {}
-
-    for tool in all_tools:
-        try:
-            result = execute_command(f"which {tool}", use_cache=True)
-            tools_status[tool] = result["success"]
-        except:
-            tools_status[tool] = False
+    tools_status = detect_tools(all_tools)
 
     all_essential_tools_available = all(tools_status[tool] for tool in essential_tools)
 
